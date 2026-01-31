@@ -1,0 +1,25 @@
+{
+    "manifest_version": 2,
+    "name": "TimeSink",
+    "version": "1.0",
+    "description": "Adds a browser action icon to the toolbar. Track what you are doing online",
+    "homepage_url": "https://github.com/yuaneric06/TimeSink",
+    "icons": {
+        "48": "klok.png"
+    },
+    "permissions": [
+        "tabs",
+        "storage"
+    ],
+    "browser_action": {
+        "default_icon": "klok.png",
+        "default_title": "TimeSink",
+        "default_popup": "popup/main.html"
+    },
+    "background": {
+        "scripts": [
+            "background.js"
+        ],
+        "persistent": true
+    }
+}
