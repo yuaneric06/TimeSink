@@ -76,3 +76,25 @@ browser.windows.onFocusChanged.addListener(async (windowId) => {
     const tabs = await browser.tabs.query({ active: true, windowId })
     if (tabs[0]?.url) switchTo(tabs[0].url)
 })
+
+async function maybeDailyReset() {
+    const {
+        dailyResetEnabled,
+        lastResetDate
+    } = await browser.storage.local.get([
+        "dailyResetEnabled",
+        "lastResetDate"
+    ]);
+
+    if (!dailyResetEnabled) return;
+
+    const today = new Date().toDateString();
+
+    if (lastResetDate !== today) {
+        await browser.storage.local.clear();
+        await browser.storage.local.set({ lastResetDate: today });
+    }
+}
+
+browser.runtime.onStartup.addListener(maybeDailyReset);
+browser.runtime.onInstalled.addListener(maybeDailyReset);

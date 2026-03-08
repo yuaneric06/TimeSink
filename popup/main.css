@@ -30,3 +30,10 @@ button {
     display: block;
     margin: 5px auto;
 }
+
+.settings {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+}

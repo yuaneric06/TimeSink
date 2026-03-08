@@ -1,8 +1,8 @@
 {
-    "manifest_version": 2,
-    "name": "TimeSink",
-    "version": "1.0",
-    "description": "Adds a browser action icon to the toolbar. Track what you are doing online",
+    "manifest_version": 3,
+    "name": "WebClock",
+    "version": "2.0",
+    "description": "Track what you are doing online",
     "homepage_url": "https://github.com/yuaneric06/TimeSink",
     "icons": {
         "48": "klok.png"
@@ -11,15 +11,25 @@
         "tabs",
         "storage"
     ],
-    "browser_action": {
+    "browser_specific_settings": {
+        "gecko": {
+            "id": "@timesink-permissions",
+            "data_collection_permissions": {
+                "required": [
+                    "browsingActivity"
+                ],
+                "optional": []
+            }
+        }
+    },
+    "action": {
         "default_icon": "klok.png",
-        "default_title": "TimeSink",
+        "default_title": "WebClock",
         "default_popup": "popup/main.html"
     },
     "background": {
         "scripts": [
             "background.js"
-        ],
-        "persistent": true
+        ]
     }
 }

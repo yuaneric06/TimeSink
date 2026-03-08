@@ -20,6 +20,9 @@ const getDomain = (url) => {
 }
 
 document.addEventListener("DOMContentLoaded", async () => {
+    // const { dailyResetEnabled } = await browser.storage.local.get("dailyResetEnabled");
+    // document.getElementById("daily-reset").checked = !!dailyResetEnabled;
+
     const currentWebsite = document.getElementById("current-website");
 
     const tabs = await browser.tabs.query({ active: true, currentWindow: true })
@@ -56,3 +59,9 @@ document.getElementById("reset-button").addEventListener("click", async () => {
 
     location.reload();
 });
+
+// document.getElementById("daily-reset").addEventListener("change", async function () {
+//     await browser.storage.local.set({
+//         dailyResetEnabled: this.checked
+//     });
+// });
